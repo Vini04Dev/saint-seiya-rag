@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Seiya IA - Especialista em Cavaleiros do Zodíaco</title>
+    
+    <!-- Favicon (ícone da aba do navegador) -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar Fixa com Scroll Spy -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-helmet-battle"></i>
+                <span>Saint Seiya IA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#intro" class="nav-link active">Introdução</a></li>
+                <li><a href="#mitologia" class="nav-link">Mitologia</a></li>
+                <li><a href="#autor" class="nav-link">Autor</a></li>
+                <li><a href="#especialista" class="nav-link">Especialista IA</a></li>
+                <li><a href="#footer" class="nav-link">Sobre</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-helmet-battle"></i> Saint Seiya IA</h3>
+                <p>Especialista em Cavaleiros do Zodíaco<br>Baseado em conhecimento do anime/manga</p>
+            </div>
+            <div class="footer-section">
+                <h4>Referências</h4>
+                <ul>
+                    <li><i class="fas fa-book-open"></i> Mangá Original (1986)</li>
+                    <li><i class="fas fa-tv"></i> Anime Clássico</li>
+                    <li><i class="fas fa-star"></i> Next Dimension</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Discente:</h4>
+                <p><i class="fas fa-user-graduate"></i> Sergio Vinicius Santos</p>
+                <p><i class="fas fa-university"></i> Universidade Federal de Lavras - UFLA</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Saint Seiya IA | Projeto - Tópicos em Sistemas Inteligentes | Universidade Federal de Lavras</p>
+            <p class="cosmo-quote">"Nunca desista, enquanto houver vida, há esperança. Queime seu cosmo até o fim!" - Seiya de Pégaso</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

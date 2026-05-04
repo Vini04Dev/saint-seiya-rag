@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Seção Introdução -->
+<section id="intro" class="hero-section">
+    <div class="stars"></div>
+    <div class="constellations"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <!-- Logo com efeito de fundo -->
+            <div class="logo-central">
+                <img src="{{ url_for('static', filename='cdz-logo.png') }}" alt="Cavaleiros do Zodíaco" class="cdz-logo-main">
+            </div>
+            <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
+            <div class="hero-buttons">
+                <a href="#especialista" class="btn-primary"><i class="fas fa-robot"></i> Consultar Especialista IA</a>
+                <a href="#mitologia" class="btn-secondary"><i class="fas fa-atom"></i> Descubra o Cosmo</a>
+            </div>
+        </div>
+        <div class="hero-dec">
+            <div class="gold-cloth"></div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <span>Role para baixo</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- Seção Mitologia -->
+<section id="mitologia" class="info-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-atom"></i> A Mitologia de Saint Seiya</h2>
+        <div class="myth-grid">
+            <!-- Card Cosmo -->
+            <div class="myth-card">
+                <img src="{{ url_for('static', filename='gifs/cosmo.gif') }}" alt="Cosmo" class="card-gif">
+                <h3>Cosmo</h3>
+                <p>Energia interior proveniente do Big Bang. Ao queimar seu Cosmo, os Cavaleiros atingem velocidade e força sobre-humanas.</p>
+            </div>
+            
+            <!-- Card Sete Sentidos -->
+            <div class="myth-card">
+                <img src="{{ url_for('static', filename='gifs/sete-sentidos.gif') }}" alt="Sete Sentidos" class="card-gif">
+                <h3>Sete Sentidos</h3>
+                <p>Além dos 5 sentidos básicos, o sexto (intuição) e o sétimo sentido (essência do Cosmo) permitem atingir o poder dos Deuses.</p>
+            </div>
+            
+            <!-- Card 88 Constelações e Armaduras -->
+            <div class="myth-card">
+                <img src="{{ url_for('static', filename='gifs/constelacoes.gif') }}" alt="88 Constelações" class="card-gif">
+                <h3>88 Constelações</h3>
+                <p>88 Cavaleiros protegendo constelações: 12 de Ouro, 24 de Prata e 48 de Bronze. Cada armadura possui poderes únicos.</p>
+            </div>
+            
+            <!-- Card Deuses e Guerra Santa -->
+            <div class="myth-card">
+                <img src="{{ url_for('static', filename='gifs/guerra-santa.gif') }}" alt="Guerra Santa" class="card-gif">
+                <h3>Deuses e Guerra Santa</h3>
+                <p>A cada 243 anos, Athena reencarna para guerrear contra Poseidon e Hades. Batalhas conhecidas como "Guerras Santas".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Autor -->
+<section id="autor" class="author-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-feather-alt"></i> Masami Kurumada</h2>
+        <div class="author-content">
+            <div class="author-image">
+                <img src="{{ url_for('static', filename='masami-kurumada.jpg') }}" alt="Masami Kurumada" class="author-photo">
+            </div>
+            <div class="author-text">
+                <p><strong>Masami Kurumada</strong> (1953, Tóquio) é o criador de <strong>Saint Seiya - Os Cavaleiros do Zodíaco</strong>, publicado entre 1986 e 1991, com mais de <strong>50 milhões de cópias vendidas</strong> no Japão.</p>
+                <p>A obra foi adaptada para anime, filmes, OVAs e jogos, tornando-se um fenômeno mundial. Kurumada também é conhecido por <strong>Ring ni Kakero</strong> e <strong>Fūma no Kojirō</strong>.</p>
+                <div class="author-fact">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>"Pégaso" foi inspirado no cavalo alado da mitologia grega, simbolizando a liberdade e força interior de Seiya.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Especialista IA -->
+<section id="especialista" class="chat-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-brain"></i> Especialista em Cavaleiros do Zodíaco</h2>
+        <p class="section-subtitle">Pergunte qualquer coisa sobre o universo de Saint Seiya! Cosmo, Cavaleiros, Deuses, técnicas e muito mais.</p>
+        
+        <div class="chat-container">
+            <div id="chatBox" class="chat-box"></div>
+            <div class="input-area">
+                <textarea id="pergunta" placeholder="Ex: Quem é o Cavaleiro mais forte? Explique sobre o sétimo sentido..." rows="3"></textarea>
+                <div class="button-group">
+                    <button id="btnEnviar" class="btn-send"><i class="fas fa-paper-plane"></i> Enviar</button>
+                    <button id="btnLimpar" class="btn-clear"><i class="fas fa-trash-alt"></i> Limpar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
