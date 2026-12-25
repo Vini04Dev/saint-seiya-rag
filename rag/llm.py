@@ -1,119 +1,52 @@
-# ==============================
-# IMPORTAÇÕES
-# ==============================
-import json
-import requests
-from typing import List
+"""Escreve a resposta com um modelo pequeno, carregado direto pelo Python."""
+from threading import Lock, Thread
 
-# ==============================
-# CONFIGURAÇÕES DO MODELO
-# ==============================
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3"
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer
 
-# ==============================
-# FUNÇÃO: MONTAR PROMPT
-# ==============================
-def montar_prompt(contexto: str, pergunta: str, historico: List[str] = None) -> str:
-    """
-    Monta o prompt enviado ao modelo.
+from rag.modelos import local_ou_remoto
 
-    Parâmetros:
-    - contexto: textos recuperados pelo RAG
-    - pergunta: pergunta do usuário
-    - historico: histórico da conversa
+MODELO = "Qwen/Qwen2.5-1.5B-Instruct"
+NAO_ENCONTREI = "Não encontrei essa informação na base de conhecimento."
 
-    Retorna:
-    - prompt completo com instruções + contexto + pergunta
-    """
-
-    historico_formatado = ""
-    if historico:
-        historico_formatado = "\n".join(historico)
-
-    # ==============================
-    # PROMPT (ENGENHARIA DE PROMPT)
-    # FIX: Prompt completo, claro e restritivo para evitar alucinações
-    # ==============================
-    prompt = f"""Você é um assistente de Saint Seiya. Use APENAS o texto abaixo para responder.
-
-TEXTO:
-{contexto}
-
-REGRAS:
-- Responda em português
-- Use APENAS informações do TEXTO acima
-- Se a resposta estiver no TEXTO, responda diretamente e com precisão
-- Se não estiver no TEXTO, diga: "Não encontrei essa informação."
-- NUNCA invente nomes, personagens ou fatos
-- Seja direto e conciso
-
-PERGUNTA: {pergunta}
-RESPOSTA:"""
-    return prompt
+INSTRUCOES = f"""Você é um especialista em Os Cavaleiros do Zodíaco (Saint Seiya).
+Responda à pergunta usando somente os trechos fornecidos.
+- Responda em português do Brasil, em no máximo duas frases curtas, começando pela resposta direta.
+- Copie nomes de personagens, golpes e lugares exatamente como estão nos trechos.
+- Não acrescente nada que não esteja escrito nos trechos, nem comentários seus.
+- Se os trechos não responderem à pergunta, escreva apenas: {NAO_ENCONTREI}"""
 
 
-# ==============================
-# FUNÇÃO: GERAR RESPOSTA (SEM STREAMING)
-# ==============================
-def gerar_resposta(contexto: str, pergunta: str, historico: List[str] = None) -> str:
-    """
-    Envia o prompt para o modelo via Ollama e retorna a resposta completa.
-    """
-    prompt = montar_prompt(contexto, pergunta, historico)
-
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL_NAME,
-            "prompt": prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0.2,  # baixa criatividade → menos alucinação
-                "top_p": 0.9,
-                "num_ctx": 4096      # contexto suficiente para o RAG
-            }
-        }
-    )
-
-    response.raise_for_status()
-    return response.json()["response"].strip()
+def montar_mensagens(pergunta, trechos):
+    contexto = "\n\n".join(f"[{n}] {t.completo}" for n, t in enumerate(trechos, 1))
+    return [
+        {"role": "system", "content": INSTRUCOES},
+        {"role": "user", "content": f"Trechos:\n{contexto}\n\nPergunta: {pergunta}"},
+    ]
 
 
-# ==============================
-# FUNÇÃO: GERAR RESPOSTA STREAM
-# FIX: removido num_predict=100 (limitava a 100 tokens → respostas truncadas/ruins)
-#      adicionado temperature e num_ctx iguais ao do professor
-# ==============================
-def gerar_resposta_stream(contexto, pergunta, historico=None):
-    """
-    Gera a resposta do LLM em modo streaming (token por token).
-    """
-    prompt = montar_prompt(contexto, pergunta, historico)
+class Gerador:
+    def __init__(self):
+        self.dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
+        origem = local_ou_remoto(MODELO)
+        self.tokenizador = AutoTokenizer.from_pretrained(origem)
+        self.modelo = AutoModelForCausalLM.from_pretrained(origem, dtype=torch.bfloat16).to(self.dispositivo)
+        self.trava = Lock()  # uma resposta por vez
 
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL_NAME,
-            "prompt": prompt,
-            "stream": True,
-            "options": {
-                "temperature": 0.2,  # FIX: era 0.1, mantido baixo para precisão
-                "top_p": 0.9,        # FIX: adicionado para controle de diversidade
-                "num_ctx": 4096      # FIX: era ausente → modelo usava contexto padrão menor
-                # FIX: REMOVIDO num_predict: 100 → limitava respostas a ~100 tokens
-                #      causando respostas incompletas e comportamento estranho do modelo
-            }
-        },
-        stream=True
-    )
-
-    for line in response.iter_lines():
-        if line:
-            try:
-                chunk = json.loads(line)
-                texto = chunk.get("response", "")
-                if texto:
-                    yield texto
-            except json.JSONDecodeError:
-                continue
+    def responder(self, pergunta, trechos):
+        """Entrega a resposta aos poucos, conforme o modelo escreve."""
+        entrada = self.tokenizador.apply_chat_template(
+            montar_mensagens(pergunta, trechos),
+            add_generation_prompt=True, return_tensors="pt", return_dict=True,
+        ).to(self.dispositivo)
+        saida = TextIteratorStreamer(self.tokenizador, skip_prompt=True, skip_special_tokens=True)
+        # do_sample=False: a mesma pergunta gera sempre a mesma resposta.
+        opcoes = dict(
+            **entrada, streamer=saida, max_new_tokens=120,
+            do_sample=False, temperature=None, top_p=None, top_k=None,
+        )
+        with self.trava:
+            tarefa = Thread(target=self.modelo.generate, kwargs=opcoes, daemon=True)
+            tarefa.start()
+            yield from saida
+            tarefa.join()

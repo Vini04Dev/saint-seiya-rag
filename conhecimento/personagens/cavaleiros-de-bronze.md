@@ -7,16 +7,16 @@ Seiya é o protagonista de Cavaleiros do Zodíaco e o Cavaleiro de Bronze da con
 O principal golpe de Seiya é o Meteoro de Pégaso, uma sequência de socos que passa da velocidade do som e, com o Sétimo Sentido, chega à da luz. O Cometa de Pégaso concentra toda essa força em um único ponto. No Turbilhão de Pégaso, ele agarra o adversário por trás e cai com ele de cabeça no chão. Seiya também veste a armadura de ouro de Sagitário em momentos decisivos.
 
 ## Shiryu de Dragão
-Shiryu é o Cavaleiro de Bronze da constelação de Dragão. Foi treinado nos Cinco Picos Antigos de Rozan, na China, pelo Mestre Ancião, que é Dohko de Libra. Tem 14 anos no início da história e é o mais calmo e sábio do grupo. Sua armadura é famosa pelo punho e pelo escudo, considerados os mais duros entre os de bronze. Ficou cego ao ferir os próprios olhos para vencer Algol de Perseu, que transformava em pedra quem olhasse para seu escudo. Shunrei, criada em Rozan, é quem espera por ele.
+Shiryu é o Cavaleiro de Bronze da constelação de Dragão. Seu mestre é Dohko de Libra, o Mestre Ancião, e o treinamento foi nos Cinco Picos Antigos de Rozan, na China. Tem 14 anos no início da história e é o mais calmo e sábio do grupo. Sua armadura é famosa pelo punho e pelo escudo, considerados os mais duros entre os de bronze. Ficou cego ao ferir os próprios olhos para vencer Algol de Perseu, que transformava em pedra quem olhasse para seu escudo. Shunrei, criada em Rozan, é quem espera por ele.
 
 ## Técnicas de Shiryu
 O golpe principal de Shiryu é a Cólera do Dragão, um soco ascendente que inverte a cachoeira de Rozan. O ponto fraco é o coração, que fica exposto por um instante. O Último Dragão leva o adversário e o próprio Shiryu para o espaço, ao custo da vida. Mais tarde ele usa a Cólera dos Cem Dragões, aprendida com Dohko, e a Excalibur, herdada de Shura de Capricórnio.
 
 ## Hyoga de Cisne
-Hyoga é o Cavaleiro de Bronze da constelação de Cisne. É filho de mãe russa, Natassia, que morreu em um naufrágio na Sibéria, e carrega um terço que foi dela. Tem 14 anos no início da história e parece frio, mas é guiado pela lembrança da mãe. Treinou na Sibéria ao lado de Isaak. No mangá, seu mestre é Camus de Aquário. No anime clássico, ele aprende com o Cavaleiro de Cristal, que foi aluno de Camus.
+Hyoga é o Cavaleiro de Bronze da constelação de Cisne. É filho de mãe russa, Natassia, que morreu em um naufrágio na Sibéria, e carrega um terço que foi dela. Tem 14 anos no início da história e parece frio, mas é guiado pela lembrança da mãe. Treinou na Sibéria ao lado de Isaak. No mangá, foi treinado por Camus de Aquário. No anime clássico, foi treinado pelo Cavaleiro de Cristal, aluno de Camus.
 
 ## Técnicas de Hyoga
-Hyoga luta com o frio. O Pó de Diamante lança uma rajada de ar congelante. O Trovão Aurora é uma versão mais forte, com as duas mãos. A Execução Aurora, golpe supremo de Camus, foi aprendida durante o duelo na Casa de Aquário e se aproxima do zero absoluto, de 273,15 graus Celsius negativos.
+Os golpes de Hyoga congelam o inimigo. O Pó de Diamante lança uma rajada de ar congelante. O Trovão Aurora é uma versão mais forte, com as duas mãos. A Execução Aurora, golpe supremo de Camus, foi aprendida durante o duelo na Casa de Aquário e se aproxima do zero absoluto, de 273,15 graus Celsius negativos.
 
 ## Shun de Andrômeda
 Shun é o Cavaleiro de Bronze da constelação de Andrômeda e irmão mais novo de Ikki de Fênix. Tem 13 anos no início da história. Treinou na Ilha de Andrômeda. Seu mestre é Daidalos de Cefeu no mangá e Albion de Cefeu no anime. É gentil e detesta machucar os outros, por isso só ataca quando não há saída. Na saga de Hades, descobre-se que seu corpo foi escolhido desde bebê para receber a alma de Hades.
