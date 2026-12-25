@@ -16,7 +16,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 60px;
+    scroll-padding-top: 70px;
     color-scheme: dark;
 }
 
@@ -118,37 +118,34 @@ ol {
 }
 
 /* ---------- Navbar ---------- */
+/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js. */
 .navbar {
+    --logo: calc(172px - 124px * var(--andou, 0));
     position: fixed;
-    top: 0;
-    width: 100%;
+    top: 16px;
+    left: 50%;
     z-index: 1000;
-    border-bottom: 1px solid transparent;
-    transition: background 0.25s, border-color 0.25s;
-}
-
-.navbar.rolou {
-    background: rgba(8, 8, 26, 0.96);
-    border-color: var(--ouro-suave);
+    height: 58px;
+    padding: 0 30px;
+    background: rgba(18, 18, 52, 0.62);
+    border-radius: 29px;
+    box-shadow: inset 0 0 0 1px var(--ouro-suave), inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 16px 36px -14px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transform: translateX(-50%);
 }
 
 .nav-container {
-    position: relative;
-    max-width: 1240px;
-    height: 60px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+    height: 100%;
 }
 
-/* O logo fica no centro, grande na abertura, com os links dos dois lados */
 .logo {
     position: absolute;
-    top: 8px;
+    top: 5px;
     left: 50%;
     z-index: 1;
     font-family: 'Orbitron', monospace;
     font-size: 1.4rem;
-    line-height: 44px;
+    line-height: 48px;
     color: var(--ouro);
     text-decoration: none;
     transform: translateX(-50%);
@@ -156,27 +153,23 @@ ol {
 
 .logo img {
     display: block;
-    height: 112px;
+    height: var(--logo);
     filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
-    transition: height 0.25s;
 }
 
-.rolou .logo img {
-    height: 44px;
-}
-
+/* O vão do meio acompanha a largura do logo */
 .nav-menu {
     display: grid;
-    grid-template-columns: 1fr 130px 290px 130px 1fr;
+    grid-template-columns: 78px 88px calc(var(--logo) * 2.27) 88px 78px;
+    column-gap: 32px;
     align-items: center;
     height: 100%;
     list-style: none;
+    white-space: nowrap;
 }
 
-.nav-menu li:nth-child(1) { justify-self: end; }
-.nav-menu li:nth-child(2) { justify-self: end; }
 .nav-menu li:nth-child(3) { grid-column: 4; }
-.nav-menu li:nth-child(4) { margin-left: -48px; }
+.nav-menu li:nth-child(4) { margin-left: -44px; }
 
 .nav-link {
     padding-bottom: 5px;
@@ -872,20 +865,22 @@ footer h4 {
 }
 
 @media (max-width: 768px) {
-    .hamburger { display: flex; position: absolute; top: 12px; right: 1.5rem; }
+    .navbar { --logo: calc(110px - 62px * var(--andou, 0)); width: calc(100% - 32px); }
+    .hamburger { display: flex; position: absolute; top: 11px; right: 1.2rem; }
 
     .nav-menu {
         display: none;
         position: absolute;
-        top: 100%;
+        top: calc(100% + 10px);
         left: 0;
         width: 100%;
         height: auto;
         flex-direction: column;
         gap: 1.25rem;
         padding: 1.5rem;
-        background: #08081a;
-        border-bottom: 1px solid var(--ouro-suave);
+        background: #12122f;
+        border: 1px solid var(--ouro-suave);
+        border-radius: 24px;
     }
 
     .nav-menu.active { display: flex; align-items: flex-start; }

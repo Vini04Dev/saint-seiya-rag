@@ -58,10 +58,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Transparente na abertura, escura e menor ao rolar
+    // O logo começa grande e entra na barra aos poucos, conforme a rolagem
     const navbar = document.getElementById('navbar');
     function ajustarBarra() {
-        navbar.classList.toggle('rolou', window.scrollY > 40);
+        const andou = Math.min(1, window.scrollY / (window.innerHeight * 0.6));
+        navbar.style.setProperty('--andou', andou.toFixed(3));
     }
 
     window.addEventListener('scroll', () => {
