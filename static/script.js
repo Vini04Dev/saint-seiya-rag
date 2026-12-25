@@ -58,7 +58,17 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    // Transparente na abertura, escura e menor ao rolar
+    const navbar = document.getElementById('navbar');
+    function ajustarBarra() {
+        navbar.classList.toggle('rolou', window.scrollY > 40);
+    }
+
+    window.addEventListener('scroll', () => {
+        updateActiveNav();
+        ajustarBarra();
+    }, { passive: true });
+    ajustarBarra();
     updateActiveNav();
     
     // ==============================

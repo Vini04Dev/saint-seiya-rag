@@ -123,32 +123,60 @@ ol {
     top: 0;
     width: 100%;
     z-index: 1000;
+    border-bottom: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s;
+}
+
+.navbar.rolou {
     background: rgba(8, 8, 26, 0.96);
-    border-bottom: 1px solid var(--ouro-suave);
+    border-color: var(--ouro-suave);
 }
 
 .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    position: relative;
     max-width: 1240px;
+    height: 60px;
     margin: 0 auto;
-    padding: 0.9rem 1.5rem;
+    padding: 0 1.5rem;
 }
 
+/* O logo fica no centro, grande na abertura, com os links dos dois lados */
 .logo {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 1;
     font-family: 'Orbitron', monospace;
     font-size: 1.4rem;
-    font-weight: 700;
+    line-height: 44px;
     color: var(--ouro);
     text-decoration: none;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    display: block;
+    height: 112px;
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+    transition: height 0.25s;
+}
+
+.rolou .logo img {
+    height: 44px;
 }
 
 .nav-menu {
-    display: flex;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 130px 290px 130px 1fr;
+    align-items: center;
+    height: 100%;
     list-style: none;
 }
+
+.nav-menu li:nth-child(1) { justify-self: end; }
+.nav-menu li:nth-child(2) { justify-self: end; }
+.nav-menu li:nth-child(3) { grid-column: 4; }
+.nav-menu li:nth-child(4) { margin-left: -48px; }
 
 .nav-link {
     padding-bottom: 5px;
@@ -758,7 +786,7 @@ footer h4 {
 }
 
 @media (max-width: 768px) {
-    .hamburger { display: flex; }
+    .hamburger { display: flex; position: absolute; top: 12px; right: 1.5rem; }
 
     .nav-menu {
         display: none;
@@ -766,6 +794,7 @@ footer h4 {
         top: 100%;
         left: 0;
         width: 100%;
+        height: auto;
         flex-direction: column;
         gap: 1.25rem;
         padding: 1.5rem;
@@ -773,8 +802,10 @@ footer h4 {
         border-bottom: 1px solid var(--ouro-suave);
     }
 
-    .nav-menu.active { display: flex; }
-    .hero-section { min-height: 0; }
+    .nav-menu.active { display: flex; align-items: flex-start; }
+    .nav-menu li:nth-child(4) { margin-left: 0; }
+    .hero-cavaleiros img { height: 46vh; margin: 20px -34px 0; }
+    .hero-cavaleiros img:nth-child(3) { height: 52vh; }
     .hero-buttons { display: grid; gap: 0.8rem; justify-content: center; }
     .btn-secondary { margin: 0; }
     .info-section { padding: 3.5rem 1rem 1.5rem; }

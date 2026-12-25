@@ -12,9 +12,10 @@
 <body>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class="logo" href="#intro">Saint Seiya IA</a>
+            <a class="logo" href="#intro">
+                {% if 'cdz-logo' in imagens %}<img src="{{ imagens['cdz-logo'] }}" alt="Saint Seiya, voltar ao início">{% else %}Saint Seiya IA{% endif %}
+            </a>
             <ul class="nav-menu">
-                <li><a href="#intro" class="nav-link active">Introdução</a></li>
                 <li><a href="#mitologia" class="nav-link">Mitologia</a></li>
                 <li><a href="#cavaleiros" class="nav-link">Cavaleiros</a></li>
                 <li><a href="#autor" class="nav-link">Autor</a></li>
