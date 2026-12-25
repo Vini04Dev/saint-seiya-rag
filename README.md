@@ -9,7 +9,7 @@ The interface, the knowledge base and the answers are in Brazilian Portuguese.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q[Question] --> B[BM25<br>exact words]
     Q --> E[multilingual-e5-small<br>meaning]
     K[(98 passages)] --> B
