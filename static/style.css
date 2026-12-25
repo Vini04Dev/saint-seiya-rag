@@ -214,10 +214,9 @@ ol {
     z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     height: 100vh;
     min-height: 720px;
-    padding-top: 140px;
+    padding-top: max(140px, (100vh - 860px) / 2);
     overflow: hidden;
 }
 
@@ -292,23 +291,20 @@ ol {
 /* Os cinco de bronze, com o Seiya no centro e à frente */
 .hero-cavaleiros {
     display: flex;
-    flex: 1;
     justify-content: center;
     align-items: flex-end;
     gap: 3vw;
-    min-height: 0;
-    padding: 2.5rem 0 1.5rem;
+    height: clamp(280px, 100vh - 390px, 500px);
+    margin-top: 2rem;
 }
 
 .hero-cavaleiros img {
     height: 90%;
-    max-height: 450px;
     filter: drop-shadow(0 0 20px rgba(var(--cosmo), 0.75));
 }
 
 .hero-cavaleiros img:nth-child(3) {
     height: 100%;
-    max-height: 500px;
 }
 
 /* O Cosmo de cada um */
