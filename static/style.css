@@ -450,9 +450,20 @@ ol {
     line-height: 1.4;
 }
 
+.bronze-card > img,
+.casa img {
+    background: radial-gradient(closest-side, rgba(var(--cosmo), 0.3), transparent);
+    transition: filter 0.25s;
+}
+
 .bronze-card:hover,
 .casa:hover {
-    background: linear-gradient(160deg, rgba(196, 30, 58, 0.55), rgba(40, 8, 24, 0.95));
+    background: linear-gradient(160deg, rgba(var(--cosmo), 0.4), rgba(12, 12, 36, 0.95) 80%);
+}
+
+.bronze-card:hover > img,
+.casa:hover img {
+    filter: drop-shadow(0 0 14px rgb(var(--cosmo)));
 }
 
 .bronze-card > img {
