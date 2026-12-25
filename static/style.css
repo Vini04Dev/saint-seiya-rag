@@ -209,9 +209,17 @@ ol {
 }
 
 /* ---------- Introdução ---------- */
+/* A sobra de altura é a rolagem que transforma os cavaleiros em luz */
 .hero-section {
     position: relative;
     z-index: 1;
+    height: 200vh;
+    margin-bottom: -42vh; /* a Mitologia sobe enquanto os flashes somem */
+}
+
+.hero-palco {
+    position: sticky;
+    top: 0;
     display: flex;
     flex-direction: column;
     height: 100vh;
@@ -294,17 +302,62 @@ ol {
     justify-content: center;
     align-items: flex-end;
     gap: 3vw;
-    height: clamp(280px, 100vh - 390px, 500px);
+    height: clamp(280px, 100vh - 410px, 500px);
     margin-top: 2rem;
 }
 
-.hero-cavaleiros img {
+.cavaleiro {
+    position: relative;
+    flex: none;
     height: 90%;
+}
+
+.cavaleiro:nth-child(3) {
+    height: 100%;
+}
+
+.cavaleiro img {
+    display: block;
+    height: 100%;
     filter: drop-shadow(0 0 20px rgba(var(--cosmo), 0.75));
 }
 
-.hero-cavaleiros img:nth-child(3) {
-    height: 100%;
+/* Rolando a página: o cavaleiro vira silhueta de Cosmo, depois um flash que sobe.
+   --silhueta, --luz e --voo vão de 0 a 1 e são calculados no script.js. */
+.cavaleiro img {
+    opacity: calc(1 - var(--silhueta, 0) * 1.6 + 0.6);
+}
+
+.silhueta,
+.silhueta i,
+.flash {
+    position: absolute;
+    inset: 0;
+}
+
+.silhueta {
+    opacity: calc(var(--silhueta, 0) * (1 - var(--luz, 0) * var(--luz, 0) * var(--luz, 0)));
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px rgb(var(--cosmo))) drop-shadow(0 0 34px rgb(var(--cosmo)));
+    transform: scale(calc(1 - var(--luz, 0) * 0.9), calc(1 + var(--luz, 0) * 0.15));
+    will-change: transform, opacity;
+}
+
+.silhueta i {
+    background: linear-gradient(rgba(255, 255, 255, 0.95), rgb(var(--cosmo)) 70%);
+    mask: var(--forma) center / 100% 100% no-repeat;
+}
+
+.flash {
+    inset: -12% auto -4% 50%;
+    width: 90px;
+    margin-left: -45px;
+    background:
+        radial-gradient(3.5% 50% at center, #fff 40%, transparent),
+        radial-gradient(14% 50% at center, rgb(var(--cosmo)), transparent),
+        radial-gradient(50% 46% at center, rgba(var(--cosmo), 0.45), transparent);
+    opacity: calc(var(--luz, 0) * 1.6 * (1 - var(--voo, 0) * var(--voo, 0)));
+    transform: translateY(calc(var(--voo, 0) * -110vh)) scaleY(calc(0.7 + var(--voo, 0) * 0.9));
+    will-change: transform, opacity;
 }
 
 /* O Cosmo de cada um */
@@ -838,8 +891,7 @@ footer h4 {
     .nav-menu.active { display: flex; align-items: flex-start; }
     .nav-menu li:nth-child(4) { margin-left: 0; }
     .hero-cavaleiros { gap: 0; }
-    .hero-cavaleiros img { height: 24vh; }
-    .hero-cavaleiros img:nth-child(3) { height: 28vh; }
+    .hero-cavaleiros { height: 28vh; }
     .hero-buttons { display: grid; gap: 0.8rem; justify-content: center; }
     .btn-secondary { margin: 0; }
     .info-section { padding: 3.5rem 1rem 1.5rem; }
@@ -861,4 +913,5 @@ footer h4 {
 @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; }
     html { scroll-behavior: auto; }
+    .hero-section { height: auto; margin-bottom: 0; }
 }

@@ -8,19 +8,25 @@
 {% block content %}
 <!-- Seção Introdução -->
 <section id="intro" class="hero-section">
-    {% if 'fundo' in imagens %}<img src="{{ imagens['fundo'] }}" alt="" class="hero-fundo">{% endif %}
-    <div class="hero-text">
-        <h1 class="logo-texto">Os Cavaleiros do Zodíaco</h1>
-        <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
-        <div class="hero-buttons">
-            <a href="#especialista" class="btn-primary">Consultar Especialista IA</a>
-            <a href="#mitologia" class="btn-secondary">Descubra o Cosmo</a>
+    <div class="hero-palco">
+        {% if 'fundo' in imagens %}<img src="{{ imagens['fundo'] }}" alt="" class="hero-fundo">{% endif %}
+        <div class="hero-text">
+            <h1 class="logo-texto">Os Cavaleiros do Zodíaco</h1>
+            <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
+            <div class="hero-buttons">
+                <a href="#especialista" class="btn-primary">Consultar Especialista IA</a>
+                <a href="#mitologia" class="btn-secondary">Descubra o Cosmo</a>
+            </div>
         </div>
-    </div>
-    <div class="hero-cavaleiros" aria-hidden="true">
-        {% for i in [2, 1, 0, 3, 4] if bronzes[i].imagem %}
-        <img src="{{ bronzes[i].imagem }}" alt="" class="cosmo-{{ bronzes[i].desenho }}">
-        {% endfor %}
+        <div class="hero-cavaleiros" aria-hidden="true">
+            {% for i in [2, 1, 0, 3, 4] if bronzes[i].imagem %}
+            <div class="cavaleiro cosmo-{{ bronzes[i].desenho }}" style="--forma: url('{{ bronzes[i].imagem }}')">
+                <img src="{{ bronzes[i].imagem }}" alt="">
+                <div class="silhueta"><i></i></div>
+                <div class="flash"></div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 </section>
 

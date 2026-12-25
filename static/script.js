@@ -312,3 +312,44 @@ function desenharCeu() {
 }
 
 desenharCeu();
+
+// Abertura: a rolagem transforma os cavaleiros em silhueta de Cosmo e depois em flashes que sobem.
+// Como tudo depende só da posição da página, rolar de volta desfaz o caminho.
+function animarCavaleiros() {
+    const secao = document.getElementById('intro');
+    const palco = secao.querySelector('.hero-palco');
+    const cavaleiros = [...secao.querySelectorAll('.cavaleiro')];
+    if (!cavaleiros.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ATRASOS = [0.06, 0, 0.16, 0.03, 0.09]; // o Seiya é o último a subir
+    const trecho = (valor, inicio, fim) => Math.min(1, Math.max(0, (valor - inicio) / (fim - inicio)));
+    let atual = null;
+    let rodando = false;
+
+    function quadro() {
+        const alvo = trecho(window.scrollY, 0, secao.offsetHeight - palco.offsetHeight);
+        // Aproxima aos poucos, para a roda do mouse não dar trancos
+        atual = atual === null || Math.abs(alvo - atual) < 0.001 ? alvo : atual + (alvo - atual) * 0.16;
+        cavaleiros.forEach((cavaleiro, i) => {
+            const p = atual - ATRASOS[i];
+            const voo = trecho(p, 0.5, 0.84);
+            cavaleiro.style.setProperty('--silhueta', trecho(p, 0.02, 0.3).toFixed(3));
+            cavaleiro.style.setProperty('--luz', trecho(p, 0.36, 0.54).toFixed(3));
+            cavaleiro.style.setProperty('--voo', (voo * voo).toFixed(3));
+        });
+        rodando = atual !== alvo;
+        if (rodando) requestAnimationFrame(quadro);
+    }
+
+    function acordar() {
+        if (rodando) return;
+        rodando = true;
+        requestAnimationFrame(quadro);
+    }
+
+    window.addEventListener('scroll', acordar, { passive: true });
+    window.addEventListener('resize', acordar);
+    acordar();
+}
+
+animarCavaleiros();
