@@ -1,101 +1,132 @@
 {% extends "base.html" %}
+{% import "desenhos.html" as desenhos with context %}
+
+{% macro arte(imagem, desenho) %}
+{% if imagem in imagens %}<img src="{{ imagens[imagem] }}" alt="" class="ilustracao">{% else %}{{ desenho() }}{% endif %}
+{% endmacro %}
 
 {% block content %}
 <!-- Seção Introdução -->
 <section id="intro" class="hero-section">
-    <div class="stars"></div>
-    <div class="constellations"></div>
-    <div class="hero-content">
-        <div class="hero-text">
-            <!-- Logo com efeito de fundo -->
-            <div class="logo-central">
-                <img src="{{ url_for('static', filename='cdz-logo.png') }}" alt="Cavaleiros do Zodíaco" class="cdz-logo-main">
-            </div>
-            <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
-            <div class="hero-buttons">
-                <a href="#especialista" class="btn-primary"><i class="fas fa-robot"></i> Consultar Especialista IA</a>
-                <a href="#mitologia" class="btn-secondary"><i class="fas fa-atom"></i> Descubra o Cosmo</a>
-            </div>
+    {% if 'fundo' in imagens %}<img src="{{ imagens['fundo'] }}" alt="" class="hero-fundo">{% endif %}
+    <div class="hero-text">
+        {% if 'cdz-logo' in imagens %}<img src="{{ imagens['cdz-logo'] }}" alt="" class="cdz-logo-main">{% endif %}
+        <h1 class="logo-texto">Os Cavaleiros do Zodíaco</h1>
+        <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
+        <div class="hero-buttons">
+            <a href="#especialista" class="btn-primary">Consultar Especialista IA</a>
+            <a href="#mitologia" class="btn-secondary">Descubra o Cosmo</a>
         </div>
-        <div class="hero-dec">
-            <div class="gold-cloth"></div>
-        </div>
-    </div>
-    <div class="scroll-indicator">
-        <span>Role para baixo</span>
-        <i class="fas fa-chevron-down"></i>
     </div>
 </section>
 
 <!-- Seção Mitologia -->
 <section id="mitologia" class="info-section">
     <div class="container">
-        <h2 class="section-title"><i class="fas fa-atom"></i> A Mitologia de Saint Seiya</h2>
+        <h2 class="section-title">A Mitologia de Saint Seiya</h2>
+        {{ desenhos.cores() }}
         <div class="myth-grid">
-            <!-- Card Cosmo -->
-            <div class="myth-card">
-                <img src="{{ url_for('static', filename='gifs/cosmo.gif') }}" alt="Cosmo" class="card-gif">
+            <article class="moldura myth-card">
+                {{ arte('cosmo', desenhos.cosmo) }}
                 <h3>Cosmo</h3>
-                <p>Energia interior proveniente do Big Bang. Ao queimar seu Cosmo, os Cavaleiros atingem velocidade e força sobre-humanas.</p>
-            </div>
-            
-            <!-- Card Sete Sentidos -->
-            <div class="myth-card">
-                <img src="{{ url_for('static', filename='gifs/sete-sentidos.gif') }}" alt="Sete Sentidos" class="card-gif">
+                <p>A energia que nasceu com o Big Bang e existe em todo ser vivo. Ao queimá-la, o cavaleiro parte os átomos do que atinge.</p>
+                <dl><dt>Cresce com</dt><dd>treino, vontade e emoção</dd></dl>
+            </article>
+            <article class="moldura myth-card">
+                {{ arte('sete-sentidos', desenhos.sentidos) }}
                 <h3>Sete Sentidos</h3>
-                <p>Além dos 5 sentidos básicos, o sexto (intuição) e o sétimo sentido (essência do Cosmo) permitem atingir o poder dos Deuses.</p>
-            </div>
-            
-            <!-- Card 88 Constelações e Armaduras -->
-            <div class="myth-card">
-                <img src="{{ url_for('static', filename='gifs/constelacoes.gif') }}" alt="88 Constelações" class="card-gif">
+                <p>Além dos cinco sentidos, há o sexto, a intuição, e o sétimo, a essência do Cosmo, que os Cavaleiros de Ouro dominam.</p>
+                <dl><dt>Quem o desperta</dt><dd>luta à velocidade da luz</dd></dl>
+            </article>
+            <article class="moldura myth-card">
+                {{ arte('constelacoes', desenhos.mapa_do_ceu) }}
                 <h3>88 Constelações</h3>
-                <p>88 Cavaleiros protegendo constelações: 12 de Ouro, 24 de Prata e 48 de Bronze. Cada armadura possui poderes únicos.</p>
-            </div>
-            
-            <!-- Card Deuses e Guerra Santa -->
-            <div class="myth-card">
-                <img src="{{ url_for('static', filename='gifs/guerra-santa.gif') }}" alt="Guerra Santa" class="card-gif">
+                <p>Cada armadura de Athena representa uma constelação e escolhe seu dono. Quatro delas a obra não explica com clareza.</p>
+                <dl><dt>Conhecidas</dt><dd>48 de bronze, 24 de prata e 12 de ouro</dd></dl>
+            </article>
+            <article class="moldura myth-card">
+                {{ arte('guerra-santa', desenhos.armas) }}
                 <h3>Deuses e Guerra Santa</h3>
-                <p>A cada 243 anos, Athena reencarna para guerrear contra Poseidon e Hades. Batalhas conhecidas como "Guerras Santas".</p>
-            </div>
+                <p>Athena renasce quando a Terra corre perigo. Contra ela se levantam Poseidon, dos mares, e Hades, do mundo dos mortos.</p>
+                <dl><dt>A última</dt><dd>243 anos antes, com só dois sobreviventes</dd></dl>
+            </article>
         </div>
     </div>
 </section>
 
-<!-- Seção Autor -->
-<section id="autor" class="author-section">
+<!-- Seção Cavaleiros -->
+<section id="cavaleiros" class="info-section">
     <div class="container">
-        <h2 class="section-title"><i class="fas fa-feather-alt"></i> Masami Kurumada</h2>
-        <div class="author-content">
-            <div class="author-image">
-                <img src="{{ url_for('static', filename='masami-kurumada.jpg') }}" alt="Masami Kurumada" class="author-photo">
-            </div>
+        <h2 class="section-title">Os Cavaleiros</h2>
+        <p class="section-subtitle">Escolha um cavaleiro e o especialista fala sobre ele.</p>
+        <div class="bronze-grid">
+            {% for b in bronzes %}
+            <button type="button" class="moldura bronze-card" data-pergunta="Quem é {{ b.nome }} de {{ b.constelacao }}?">
+                {% if b.imagem %}<img src="{{ b.imagem }}" alt="">{% endif %}
+                {{ desenhos.constelacao(b.desenho) }}
+                <span class="nome"><strong>{{ b.nome }}</strong>{{ b.constelacao }}</span>
+                <span class="ficha"><b>Treinou em</b>{{ b.treino }}</span>
+                <span class="ficha"><b>Golpe</b>{{ b.golpe }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <h3 class="casas-titulo">As Doze Casas do Santuário</h3>
+        <ol class="casas-grid">
+            {% for c in casas %}
+            <li>
+                <button type="button" class="casa" data-pergunta="Quem é {{ c.nome }} de {{ c.signo }}?">
+                    <span class="casa-numero">{{ loop.index }}</span>
+                    {% if c.imagem %}<img src="{{ c.imagem }}" alt="">{% else %}{{ desenhos.constelacao(c.desenho) }}{% endif %}
+                    <strong>{{ c.nome }}</strong>
+                    <span>{{ c.signo }}</span>
+                    <em>{{ c.golpe }}</em>
+                </button>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+
+<!-- Seção Autor -->
+<section id="autor" class="info-section">
+    <div class="container">
+        <h2 class="section-title">Masami Kurumada</h2>
+        <div class="moldura author-content {{ 'sem-foto' if 'masami-kurumada' not in imagens }}">
+            {% if 'masami-kurumada' in imagens %}<img src="{{ imagens['masami-kurumada'] }}" alt="Masami Kurumada" class="author-photo">{% endif %}
             <div class="author-text">
-                <p><strong>Masami Kurumada</strong> (1953, Tóquio) é o criador de <strong>Saint Seiya - Os Cavaleiros do Zodíaco</strong>, publicado entre 1986 e 1991, com mais de <strong>50 milhões de cópias vendidas</strong> no Japão.</p>
-                <p>A obra foi adaptada para anime, filmes, OVAs e jogos, tornando-se um fenômeno mundial. Kurumada também é conhecido por <strong>Ring ni Kakero</strong> e <strong>Fūma no Kojirō</strong>.</p>
-                <div class="author-fact">
-                    <i class="fas fa-lightbulb"></i>
-                    <span>"Pégaso" foi inspirado no cavalo alado da mitologia grega, simbolizando a liberdade e força interior de Seiya.</span>
-                </div>
+                <p><strong>Masami Kurumada</strong> nasceu em Tóquio, em 6 de dezembro de 1953, e criou <strong>Saint Seiya - Os Cavaleiros do Zodíaco</strong>, publicado na revista Weekly Shonen Jump em <strong>28 volumes</strong>.</p>
+                <p>Antes, ficou conhecido pelo mangá de boxe <strong>Ring ni Kakero</strong>. Também escreveu <strong>Fuma no Kojiro</strong> e <strong>B't X</strong>.</p>
+                <blockquote>Pégaso vem do cavalo alado da mitologia grega, símbolo de liberdade e da força interior de Seiya.</blockquote>
             </div>
+            <ol class="linha-do-tempo">
+                <li><strong>1986</strong>Mangá e anime chegam ao público no Japão</li>
+                <li><strong>1994</strong>A Rede Manchete traz o anime ao Brasil</li>
+                <li><strong>2002</strong>A saga de Hades começa a ser animada</li>
+                <li><strong>2006</strong>Next Dimension e The Lost Canvas</li>
+                <li><strong>2012</strong>Saint Seiya Ômega, com uma nova geração</li>
+            </ol>
         </div>
     </div>
 </section>
 
 <!-- Seção Especialista IA -->
-<section id="especialista" class="chat-section">
+<section id="especialista" class="info-section">
     <div class="container">
-        <h2 class="section-title"><i class="fas fa-brain"></i> Especialista em Cavaleiros do Zodíaco</h2>
-        <p class="section-subtitle">Pergunte qualquer coisa sobre o universo de Saint Seiya! Cosmo, Cavaleiros, Deuses, técnicas e muito mais.</p>
-        
-        <div class="chat-container">
-            <div id="chatBox" class="chat-box"></div>
+        <h2 class="section-title">Especialista em Cavaleiros do Zodíaco</h2>
+        <p class="section-subtitle">Pergunte sobre o universo de Saint Seiya: Cosmo, cavaleiros, deuses, técnicas e muito mais.</p>
+        <div class="moldura chat-container">
+            <div id="chatBox" class="chat-box" aria-live="polite" data-espera="{{ imagens.get('espera', '') }}">
+                <div class="chat-vazio" id="chatVazio">
+                    <p>Não sabe por onde começar? Experimente uma destas:</p>
+                    {% for p in sugestoes %}<button type="button" data-pergunta="{{ p }}">{{ p }}</button>{% endfor %}
+                </div>
+            </div>
             <div class="input-area">
-                <textarea id="pergunta" placeholder="Ex: Quem é o Cavaleiro mais forte? Explique sobre o sétimo sentido..." rows="3"></textarea>
+                <textarea id="pergunta" aria-label="Sua pergunta" maxlength="300" placeholder="Ex: Quem derrotou Shura? Explique o sétimo sentido..." rows="2"></textarea>
                 <div class="button-group">
-                    <button id="btnEnviar" class="btn-send"><i class="fas fa-paper-plane"></i> Enviar</button>
-                    <button id="btnLimpar" class="btn-clear"><i class="fas fa-trash-alt"></i> Limpar</button>
+                    <button id="btnEnviar" class="btn-primary">Enviar</button>
+                    <button id="btnLimpar" class="btn-clear">Limpar</button>
                 </div>
             </div>
         </div>

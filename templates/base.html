@@ -1,41 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saint Seiya IA - Especialista em Cavaleiros do Zodíaco</title>
-    
-    <!-- Favicon (ícone da aba do navegador) -->
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
-    
-    <!-- Fontes -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome para ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <meta name="description" content="Pergunte sobre Os Cavaleiros do Zodíaco e veja de quais textos saiu cada resposta.">
+    <link rel="icon" href="{{ imagens.get('favicon', url_for('static', filename='favicon.svg')) }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <!-- Navbar Fixa com Scroll Spy -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-helmet-battle"></i>
-                <span>Saint Seiya IA</span>
-            </div>
+            <a class="logo" href="#intro">Saint Seiya IA</a>
             <ul class="nav-menu">
                 <li><a href="#intro" class="nav-link active">Introdução</a></li>
                 <li><a href="#mitologia" class="nav-link">Mitologia</a></li>
+                <li><a href="#cavaleiros" class="nav-link">Cavaleiros</a></li>
                 <li><a href="#autor" class="nav-link">Autor</a></li>
                 <li><a href="#especialista" class="nav-link">Especialista IA</a></li>
-                <li><a href="#footer" class="nav-link">Sobre</a></li>
             </ul>
-            <div class="hamburger">
+            <button type="button" class="hamburger" aria-label="Abrir o menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -45,27 +34,22 @@
 
     <footer id="footer">
         <div class="footer-content">
-            <div class="footer-section">
-                <h3><i class="fas fa-helmet-battle"></i> Saint Seiya IA</h3>
-                <p>Especialista em Cavaleiros do Zodíaco<br>Baseado em conhecimento do anime/manga</p>
+            <div>
+                <h3>Saint Seiya IA</h3>
+                <p>Especialista em Cavaleiros do Zodíaco, com respostas baseadas em {{ total_trechos }} textos sobre o mangá e o anime.</p>
             </div>
-            <div class="footer-section">
-                <h4>Referências</h4>
-                <ul>
-                    <li><i class="fas fa-book-open"></i> Mangá Original (1986)</li>
-                    <li><i class="fas fa-tv"></i> Anime Clássico</li>
-                    <li><i class="fas fa-star"></i> Next Dimension</li>
-                </ul>
+            <div>
+                <h4>Obras consultadas</h4>
+                <p>Mangá original (1986)<br>Anime clássico (1986)<br>Next Dimension (2006)</p>
             </div>
-            <div class="footer-section">
-                <h4>Discente:</h4>
-                <p><i class="fas fa-user-graduate"></i> Sergio Vinicius Santos</p>
-                <p><i class="fas fa-university"></i> Universidade Federal de Lavras - UFLA</p>
+            <div>
+                <h4>Discente</h4>
+                <p>Sergio Vinicius Santos<br>Universidade Federal de Lavras (UFLA)<br>Tópicos em Sistemas Inteligentes</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 Saint Seiya IA | Projeto - Tópicos em Sistemas Inteligentes | Universidade Federal de Lavras</p>
-            <p class="cosmo-quote">"Nunca desista, enquanto houver vida, há esperança. Queime seu cosmo até o fim!" - Seiya de Pégaso</p>
+            <p class="cosmo-quote">"Nunca desista, enquanto houver vida, há esperança. Queime seu cosmo até o fim!"</p>
+            <p>Saint Seiya é obra de Masami Kurumada. Projeto de estudo, sem fins comerciais.</p>
         </div>
     </footer>
 
