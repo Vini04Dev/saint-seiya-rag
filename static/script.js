@@ -221,35 +221,82 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Criar estrelas dinamicamente
-function createStars() {
-    const starsContainer = document.createElement('div');
-    starsContainer.className = 'stars';
-    document.body.insertBefore(starsContainer, document.body.firstChild);
-    
-    for (let i = 0; i < 200; i++) {
-        const star = document.createElement('div');
-        star.style.position = 'absolute';
-        star.style.width = Math.random() * 2 + 1 + 'px';
-        star.style.height = star.style.width;
-        star.style.backgroundColor = 'white';
-        star.style.borderRadius = '50%';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.left = Math.random() * 100 + '%';
-        star.style.opacity = Math.random() * 0.6 + 0.2;
-        star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite`;
-        starsContainer.appendChild(star);
+// Céu: Via Láctea, poeira de estrelas e as mais brilhantes, que cintilam
+function desenharCeu() {
+    const ceu = document.createElement('div');
+    ceu.className = 'ceu';
+    const tela = document.createElement('canvas');
+    ceu.append(tela);
+    document.body.prepend(ceu);
+
+    // Mais azuis e brancas do que douradas e vermelhas, como no céu de verdade
+    const CORES = ['255,255,255', '255,255,255', '190,210,255', '160,190,255', '255,236,190', '255,200,160'];
+    const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+    // Soma de sorteios: concentra os pontos perto de zero
+    const espalhar = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+
+    function pintar() {
+        const { innerWidth: largura, innerHeight: altura } = window;
+        const escala = window.devicePixelRatio || 1;
+        tela.width = largura * escala;
+        tela.height = altura * escala;
+        const c = tela.getContext('2d');
+        c.scale(escala, escala);
+
+        function mancha(x, y, raio, cor, forca) {
+            const g = c.createRadialGradient(x, y, 0, x, y, raio);
+            g.addColorStop(0, `rgba(${cor},${forca})`);
+            g.addColorStop(1, `rgba(${cor},0)`);
+            c.fillStyle = g;
+            c.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+        }
+
+        function ponto(x, y, raio, opacidade) {
+            c.fillStyle = `rgba(${sortear(CORES)},${opacidade})`;
+            c.beginPath();
+            c.arc(x, y, raio, 0, Math.PI * 2);
+            c.fill();
+        }
+
+        // A faixa cruza a tela na diagonal
+        const naFaixa = (abertura) => {
+            const t = Math.random() * 1.2 - 0.1;
+            return [t * largura, altura * (0.95 - 0.9 * t) + espalhar() * altura * abertura];
+        };
+        for (let i = 0; i < 46; i++) {
+            const [x, y] = naFaixa(0.22);
+            mancha(x, y, altura * (0.12 + Math.random() * 0.2), sortear(['92,84,190', '60,80,180', '130,60,140', '70,60,150']), 0.075);
+        }
+        const area = largura * altura;
+        for (let i = 0; i < area / 700; i++) ponto(...naFaixa(0.32), 0.3 + Math.random() * 0.5, 0.15 + Math.random() * 0.45);
+        for (let i = 0; i < area / 2600; i++) {
+            ponto(Math.random() * largura, Math.random() * altura, 0.4 + Math.random() ** 4 * 1.2, 0.25 + Math.random() * 0.6);
+        }
     }
+
+    pintar();
+    let espera;
+    window.addEventListener('resize', () => {
+        clearTimeout(espera);
+        espera = setTimeout(pintar, 200);
+    });
+
+    for (let i = 0; i < 38; i++) {
+        const estrela = document.createElement('i');
+        const tamanho = 10 + Math.random() ** 3 * 34;
+        estrela.className = tamanho > 20 ? 'estrela raios' : 'estrela';
+        estrela.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${tamanho}px;height:${tamanho}px;` +
+            `--cor:${sortear(CORES)};animation-duration:${3 + Math.random() * 5}s;animation-delay:-${Math.random() * 8}s`;
+        ceu.append(estrela);
+    }
+
+    const meteoro = document.createElement('i');
+    meteoro.className = 'meteoro';
+    meteoro.addEventListener('animationiteration', () => {
+        meteoro.style.left = `${30 + Math.random() * 65}%`;
+        meteoro.style.top = `${Math.random() * 40}%`;
+    });
+    ceu.append(meteoro);
 }
 
-// Adicionar animação de twinkle
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes twinkle {
-        0%, 100% { opacity: 0.3; }
-        50% { opacity: 1; }
-    }
-`;
-document.head.appendChild(style);
-
-createStars();
+desenharCeu();
