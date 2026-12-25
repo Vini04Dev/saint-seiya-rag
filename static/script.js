@@ -99,11 +99,10 @@ document.addEventListener('DOMContentLoaded', function() {
         descer();
     }
 
-    function completarResposta(msg, { fontes, medida }) {
-        const imagem = fontes.find((fonte) => fonte.imagem);
+    function completarResposta(msg, { fontes, medida, imagem }) {
         if (imagem) {
             const retrato = criar("img");
-            retrato.src = imagem.imagem;
+            retrato.src = imagem;
             retrato.alt = "";
             msg.prepend(retrato);
         }
@@ -186,7 +185,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             for await (const linha of lerLinhas(response.body)) {
                 if (linha.fontes) dados.fontes = linha.fontes;
-                if (linha.medida) dados.medida = linha.medida;
+                if (linha.medida) {
+                    dados.medida = linha.medida;
+                    dados.imagem = linha.imagem;
+                }
                 if (linha.texto) {
                     if (!dados.texto) espera.replaceWith(msg);
                     dados.texto += linha.texto;

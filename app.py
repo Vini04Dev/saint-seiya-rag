@@ -59,6 +59,24 @@ def imagens():
     return {a.stem: url_for("static", filename=f"imagens/{a.name}") for a in arquivos}
 
 
+def quem_aparece(pergunta, resposta):
+    """Cavaleiro que ilustra a resposta: o primeiro citado nela ou, se nenhum for, o da pergunta."""
+    if resposta.startswith("Não encontrei"):
+        return None
+    titulos = {nome: f"{nome} de {grupo}" for nome, grupo, *_ in BRONZES} | {nome: f"{nome} de {signo}" for signo, nome, _ in CASAS}
+    for texto, opcoes in ((resposta, 0), (pergunta, re.IGNORECASE)):
+        citados = []
+        for nome in titulos:
+            # "Saga de Hades" é uma parte da história, não o cavaleiro
+            padrao = r"\bSaga\b(?! d[aeo]s? (?!Gêmeos))" if nome == "Saga" else rf"\b{nome}\b"
+            achado = re.search(padrao, texto, 0 if nome == "Saga" else opcoes)
+            if achado:
+                citados.append((achado.start(), nome))
+        if citados:
+            return apelido(titulos[min(citados)[1]])
+    return None
+
+
 trava = Lock()
 
 
@@ -100,7 +118,7 @@ def inicio():
 
 @app.post("/ask")
 def perguntar():
-    """Devolve linhas JSON: as fontes, os pedaços da resposta e a medida de tempo."""
+    """Devolve linhas JSON: as fontes, os pedaços da resposta e, no fim, o tempo e a imagem."""
     pergunta = str((request.get_json(silent=True) or {}).get("question", "")).strip()
     if not pergunta or len(pergunta) > LIMITE_PERGUNTA:
         return {"erro": f"Escreva uma pergunta de até {LIMITE_PERGUNTA} caracteres."}, 400
@@ -111,15 +129,16 @@ def perguntar():
         comeco = time.perf_counter()
         trechos = busca.buscar(pergunta)
         yield {"fontes": [
-            {"titulo": t.titulo, "documento": t.documento, "texto": t.texto, "imagem": fotos.get(apelido(t.titulo))}
-            for t in trechos
+            {"titulo": t.titulo, "documento": t.documento, "texto": t.texto} for t in trechos
         ]}
+        resposta = ""
         for pedaco in gerador.responder(pergunta, trechos):
             if pedaco:
+                resposta += pedaco
                 yield {"texto": pedaco}
         segundos = f"{time.perf_counter() - comeco:.1f}".replace(".", ",")
         onde = "na placa de vídeo" if gerador.dispositivo == "cuda" else "no processador"
-        yield {"medida": f"Respondido em {segundos} s {onde}"}
+        yield {"medida": f"Respondido em {segundos} s {onde}", "imagem": fotos.get(quem_aparece(pergunta, resposta.strip()))}
 
     linhas = (json.dumps(e, ensure_ascii=False) + "\n" for e in eventos())
     return Response(linhas, mimetype="application/x-ndjson")
