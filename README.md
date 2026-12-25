@@ -39,7 +39,7 @@ With the generated answers, **24 of 27** were correct, including three questions
 
 ### Limitations
 
-Search finds the right passage more often than the model reads it well. With 1.5 billion parameters, it sometimes swaps who did what in a fight, or gives up on a question whose answer was in the passages. That is why the sources are always one click away.
+Search finds the right passage more often than the model reads it well. With 1.5 billion parameters, it sometimes swaps who did what in a fight, or gives up on a question whose answer was in the passages. Small changes in the wording also matter: with the first letter capitalized, the same questions score 23 of 27 instead of 24. That is why the sources are always one click away.
 
 ## Running
 
