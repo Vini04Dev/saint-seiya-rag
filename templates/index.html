@@ -10,13 +10,17 @@
 <section id="intro" class="hero-section">
     {% if 'fundo' in imagens %}<img src="{{ imagens['fundo'] }}" alt="" class="hero-fundo">{% endif %}
     <div class="hero-text">
-        {% if 'cdz-logo' in imagens %}<img src="{{ imagens['cdz-logo'] }}" alt="" class="cdz-logo-main">{% endif %}
         <h1 class="logo-texto">Os Cavaleiros do Zodíaco</h1>
         <p class="subtitle">"O Cosmo é a força interior que todo ser humano possui. Quando queimamos nosso Cosmo, nos tornamos capazes de realizar feitos incríveis."</p>
         <div class="hero-buttons">
             <a href="#especialista" class="btn-primary">Consultar Especialista IA</a>
             <a href="#mitologia" class="btn-secondary">Descubra o Cosmo</a>
         </div>
+    </div>
+    <div class="hero-cavaleiros" aria-hidden="true">
+        {% for i in [2, 1, 0, 3, 4] if bronzes[i].imagem %}
+        <img src="{{ bronzes[i].imagem }}" alt="" class="cosmo-{{ bronzes[i].desenho }}">
+        {% endfor %}
     </div>
 </section>
 
@@ -61,7 +65,7 @@
         <p class="section-subtitle">Escolha um cavaleiro e o especialista fala sobre ele.</p>
         <div class="bronze-grid">
             {% for b in bronzes %}
-            <button type="button" class="moldura bronze-card" data-pergunta="Quem é {{ b.nome }} de {{ b.constelacao }}?">
+            <button type="button" class="moldura bronze-card cosmo-{{ b.desenho }}" data-pergunta="Quem é {{ b.nome }} de {{ b.constelacao }}?">
                 {% if b.imagem %}<img src="{{ b.imagem }}" alt="">{% endif %}
                 {{ desenhos.constelacao(b.desenho) }}
                 <span class="nome"><strong>{{ b.nome }}</strong>{{ b.constelacao }}</span>
