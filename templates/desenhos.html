@@ -1,0 +1,62 @@
+{# Desenhos próprios da página, em SVG. #}
+
+{% macro constelacao(nome) %}
+<svg class="constelacao" viewBox="0 0 200 120" aria-hidden="true">
+    {% for x1, y1, x2, y2 in constelacoes[nome].linhas %}<line x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"/>{% endfor %}
+    {% for x, y, r in constelacoes[nome].estrelas %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>{% endfor %}
+</svg>
+{% endmacro %}
+
+{# Cores usadas pelas ilustrações da Mitologia #}
+{% macro cores() %}
+<svg width="0" height="0" class="cores" aria-hidden="true">
+    <linearGradient id="ouro" x2="0" y2="1"><stop stop-color="#ffe680"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffd700" stop-opacity=".55"/><stop offset="1" stop-color="#ffd700" stop-opacity="0"/></radialGradient>
+</svg>
+{% endmacro %}
+
+{% macro cosmo() %}
+<svg class="ilustracao" viewBox="0 0 260 160" aria-hidden="true">
+    <circle cx="130" cy="80" r="78" fill="url(#aura)"/>
+    {% for i in range(36) %}<line x1="130" y1="{{ 48 if i % 3 else 40 }}" x2="130" y2="{{ [8, 24, 18][i % 3] }}" transform="rotate({{ i * 10 }} 130 80)" stroke="#ffd700" stroke-width="{{ 1 if i % 3 else 2.4 }}" stroke-linecap="round"/>{% endfor %}
+    <g fill="none" stroke="#ff5a6e" stroke-width="1.5"><ellipse cx="130" cy="80" rx="120" ry="26" transform="rotate(-18 130 80)"/><ellipse cx="130" cy="80" rx="96" ry="18" transform="rotate(-18 130 80)" opacity=".6"/></g>
+    <circle cx="130" cy="80" r="19" fill="url(#ouro)"/><circle cx="130" cy="80" r="9" fill="#fff"/>
+</svg>
+{% endmacro %}
+
+{% macro sentidos() %}
+<svg class="ilustracao" viewBox="0 0 260 160" aria-hidden="true">
+    <path d="M22 142Q70 128 130 96T214 34" fill="none" stroke="#c41e3a" stroke-width="2"/>
+    {% for x, y, r in [(22, 142, 6), (56, 131, 7), (90, 117, 8), (121, 101, 9), (151, 83, 10), (182, 61, 12)] %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="#15153a" stroke="#ffd700" stroke-width="2"/>{% endfor %}
+    <circle cx="216" cy="34" r="46" fill="url(#aura)"/>
+    {% for i in range(12) %}<line x1="216" y1="12" x2="216" y2="{{ 2 if i % 2 else 6 }}" transform="rotate({{ i * 30 }} 216 34)" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>{% endfor %}
+    <circle cx="216" cy="34" r="17" fill="url(#ouro)"/>
+    <text x="216" y="41" text-anchor="middle">7</text>
+</svg>
+{% endmacro %}
+
+{% macro mapa_do_ceu() %}
+<svg class="ilustracao" viewBox="0 0 260 160" aria-hidden="true">
+    <g fill="none" stroke="#ffd700"><circle cx="130" cy="80" r="74" stroke-width="2.5"/><circle cx="130" cy="80" r="68" stroke-width=".8"/>
+        <g opacity=".3"><circle cx="130" cy="80" r="46"/><circle cx="130" cy="80" r="23"/>{% for i in range(6) %}<path d="M130 12V148" transform="rotate({{ i * 30 }} 130 80)"/>{% endfor %}</g>
+    </g>
+    {% for i in range(88) %}<path d="M130 6v{{ 6 if i % 4 else 10 }}" transform="rotate({{ i * 4.0909 }} 130 80)" stroke="#ffd700"/>{% endfor %}
+    {% for nome, x, y in [('pegaso', 74, 38), ('cisne', 122, 34), ('dragao', 104, 82), ('andromeda', 70, 78)] %}
+    <g transform="translate({{ x }} {{ y }}) scale(.32)" stroke="#fff" stroke-width="4" fill="#fff">
+        {% for a, b, c, d in constelacoes[nome].linhas %}<line x1="{{ a }}" y1="{{ b }}" x2="{{ c }}" y2="{{ d }}" opacity=".5"/>{% endfor %}
+        {% for a, b, r in constelacoes[nome].estrelas %}<circle cx="{{ a }}" cy="{{ b }}" r="{{ r + 1.5 }}" stroke="none"/>{% endfor %}
+    </g>
+    {% endfor %}
+</svg>
+{% endmacro %}
+
+{# Tridente de Poseidon, báculo de Athena e espada de Hades #}
+{% macro armas() %}
+<svg class="ilustracao" viewBox="0 0 260 160" aria-hidden="true">
+    <circle cx="130" cy="56" r="60" fill="url(#aura)"/>
+    <g fill="none" stroke="#6fa8ff" stroke-width="4" stroke-linecap="round" transform="rotate(-14 62 90)"><path d="M62 154V18M42 26V42Q42 60 62 60T82 42V26"/><path d="M62 10l-7 14h14zM42 18l-6 13h12zM82 18l-6 13h12z" fill="#6fa8ff" stroke-width="1"/></g>
+    <g stroke="url(#ouro)" fill="none" stroke-width="5" stroke-linecap="round"><path d="M130 154V52" stroke="#d9b23c"/><circle cx="130" cy="34" r="17"/><path d="M130 34m-26-14q10 4 10 14M156 20q-10 4-10 14" stroke-width="3"/></g>
+    <circle cx="130" cy="34" r="7" fill="url(#ouro)"/>
+    <g transform="rotate(14 198 90)"><path d="M191 112V26L198 10 205 26V112Z" fill="#b9b4d8"/><path d="M198 14V112" stroke="#5a5488" stroke-width="2"/><path d="M176 112h44v7h-44z" fill="#c41e3a"/><path d="M194 119h8v26h-8z" fill="#5a1626"/><circle cx="198" cy="150" r="6" fill="#c41e3a"/></g>
+</svg>
+{% endmacro %}
