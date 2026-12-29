@@ -1,6 +1,5 @@
 /* ---------- Base ---------- */
 :root {
-    --noite: #0a0a2a;
     --ouro: #ffd700;
     --ouro-suave: rgba(255, 215, 0, 0.3);
     --rubro: #c41e3a;
@@ -885,8 +884,7 @@ footer h4 {
 
     .nav-menu.active { display: flex; align-items: flex-start; }
     .nav-menu li:nth-child(4) { margin-left: 0; }
-    .hero-cavaleiros { gap: 0; }
-    .hero-cavaleiros { height: 28vh; }
+    .hero-cavaleiros { gap: 0; height: 28vh; }
     .hero-buttons { display: grid; gap: 0.8rem; justify-content: center; }
     .btn-secondary { margin: 0; }
     .info-section { padding: 3.5rem 1rem 1.5rem; }
