@@ -152,6 +152,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // No GitHub Pages não há servidor: a página usa as respostas que o RAG gravou antes
+    const gravadas = document.body.dataset.respostas;
+    const simplificar = (texto) => texto.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").trim();
+
+    async function buscarGravada(pergunta) {
+        const respostas = await (await fetch(gravadas)).json();
+        const achada = respostas.find((r) => simplificar(r.pergunta) === simplificar(pergunta));
+        if (!achada) throw new Error("Esta página só tem respostas gravadas. Escolha um cavaleiro ou uma das sugestões; para perguntas livres, rode o projeto no computador.");
+        return achada;
+    }
+
     async function enviarPergunta(texto) {
         const pergunta = texto.trim();
         if (!pergunta || btnEnviar.disabled) return;
@@ -177,27 +188,33 @@ document.addEventListener('DOMContentLoaded', function() {
         msg.append(paragrafo);
 
         try {
-            const response = await fetch("/ask", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ question: pergunta })
-            });
-            if (!response.ok) throw new Error((await response.json()).erro);
+            if (gravadas) {
+                Object.assign(dados, await buscarGravada(pergunta));
+                paragrafo.textContent = dados.texto;
+                espera.replaceWith(msg);
+            } else {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: pergunta })
+                });
+                if (!response.ok) throw new Error((await response.json()).erro);
 
-            for await (const linha of lerLinhas(response.body)) {
-                if (linha.fontes) dados.fontes = linha.fontes;
-                if (linha.medida) {
-                    dados.medida = linha.medida;
-                    dados.imagem = linha.imagem;
+                for await (const linha of lerLinhas(response.body)) {
+                    if (linha.fontes) dados.fontes = linha.fontes;
+                    if (linha.medida) {
+                        dados.medida = linha.medida;
+                        dados.imagem = linha.imagem;
+                    }
+                    if (linha.texto) {
+                        if (!dados.texto) espera.replaceWith(msg);
+                        dados.texto += linha.texto;
+                        paragrafo.textContent = dados.texto;
+                        descer();
+                    }
                 }
-                if (linha.texto) {
-                    if (!dados.texto) espera.replaceWith(msg);
-                    dados.texto += linha.texto;
-                    paragrafo.textContent = dados.texto;
-                    descer();
-                }
+                if (!dados.medida) throw new Error("A resposta foi interrompida. Veja o erro no terminal e pergunte de novo.");
             }
-            if (!dados.medida) throw new Error("A resposta foi interrompida. Veja o erro no terminal e pergunte de novo.");
             completarResposta(msg, dados);
             historico.push(dados);
             localStorage.setItem(CHAVE, JSON.stringify(historico.slice(-30)));
