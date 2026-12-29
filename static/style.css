@@ -1,0 +1,912 @@
+/* ---------- Base ---------- */
+:root {
+    --noite: #0a0a2a;
+    --ouro: #ffd700;
+    --ouro-suave: rgba(255, 215, 0, 0.3);
+    --rubro: #c41e3a;
+    --perola: #f4f0e6;
+    --texto: #d6d6e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #0a0a2a 0%, #0a0a1a 50%, #0a0a2a 100%) fixed;
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+ol {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ouro);
+    outline-offset: 3px;
+}
+
+/* ---------- Céu ---------- */
+.ceu {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ceu canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.estrela {
+    position: absolute;
+    background: radial-gradient(circle, #fff 0 6%, rgba(var(--cor), 0.55) 12%, rgba(var(--cor), 0.12) 32%, transparent 60%);
+    animation: cintilar 5s ease-in-out infinite;
+}
+
+.estrela.raios {
+    background:
+        radial-gradient(circle, #fff 0 5%, rgba(var(--cor), 0.5) 10%, rgba(var(--cor), 0.12) 28%, transparent 55%),
+        radial-gradient(50% 2.5% at center, rgba(var(--cor), 0.9), transparent),
+        radial-gradient(2.5% 50% at center, rgba(var(--cor), 0.9), transparent);
+}
+
+.meteoro {
+    position: absolute;
+    top: 12%;
+    left: 70%;
+    width: 170px;
+    height: 2px;
+    background: linear-gradient(90deg, #fff, rgba(160, 190, 255, 0.6) 15%, transparent);
+    border-radius: 2px;
+    opacity: 0;
+    animation: cair 11s linear 4s infinite;
+}
+
+@keyframes cintilar {
+    50% { opacity: 0.35; }
+}
+
+@keyframes cair {
+    0% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+    1.5% { opacity: 1; }
+    7%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-560px); }
+}
+
+/* Moldura dupla com cantos marcados */
+.moldura {
+    position: relative;
+    background: linear-gradient(160deg, rgba(42, 40, 92, 0.75), rgba(12, 12, 36, 0.92));
+    border: 1px solid var(--ouro-suave);
+    outline: 1px solid rgba(255, 215, 0, 0.12);
+    outline-offset: -8px;
+}
+
+.moldura::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    --canto: linear-gradient(var(--ouro), var(--ouro));
+    background:
+        var(--canto) 0 0 / 26px 3px, var(--canto) 0 0 / 3px 26px,
+        var(--canto) 100% 0 / 26px 3px, var(--canto) 100% 0 / 3px 26px,
+        var(--canto) 0 100% / 26px 3px, var(--canto) 0 100% / 3px 26px,
+        var(--canto) 100% 100% / 26px 3px, var(--canto) 100% 100% / 3px 26px;
+    background-repeat: no-repeat;
+}
+
+/* ---------- Navbar ---------- */
+/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js. */
+.navbar {
+    --logo: calc(172px - 124px * var(--andou, 0));
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 1000;
+    height: 58px;
+    padding: 0 30px;
+    background: rgba(18, 18, 52, 0.62);
+    border-radius: 29px;
+    box-shadow: inset 0 0 0 1px var(--ouro-suave), inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 16px 36px -14px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transform: translateX(-50%);
+}
+
+.nav-container {
+    height: 100%;
+}
+
+.logo {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    z-index: 1;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    line-height: 48px;
+    color: var(--ouro);
+    text-decoration: none;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    display: block;
+    height: var(--logo);
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+}
+
+/* O vão do meio acompanha a largura do logo */
+.nav-menu {
+    display: grid;
+    grid-template-columns: 78px 88px calc(var(--logo) * 2.27) 88px 78px;
+    column-gap: 32px;
+    align-items: center;
+    height: 100%;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.nav-menu li:nth-child(3) { grid-column: 4; }
+.nav-menu li:nth-child(4) { margin-left: -44px; }
+
+.nav-link {
+    padding-bottom: 5px;
+    font-weight: 500;
+    color: #e0e0e0;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--ouro);
+}
+
+.nav-link.active {
+    border-color: var(--rubro);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--ouro);
+}
+
+/* ---------- Introdução ---------- */
+/* A sobra de altura é a rolagem que transforma os cavaleiros em luz */
+.hero-section {
+    position: relative;
+    z-index: 1;
+    height: 200vh;
+    margin-bottom: -42vh; /* a Mitologia sobe enquanto os flashes somem */
+}
+
+.hero-palco {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 720px;
+    padding-top: max(216px, (100vh - 780px) / 2);
+    overflow: hidden;
+}
+
+.hero-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.logo-texto {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4.2vw, 3.3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    text-wrap: balance;
+    background: linear-gradient(#fff3b0, #ffd700 45%, #b8860b);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.35));
+}
+
+.subtitle {
+    max-width: 820px;
+    margin: 0.75rem auto 1.25rem;
+    text-wrap: balance;
+    font-size: 1.1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 26px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(135deg, #c41e3a, #8b0000);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #dc2a48, #a00d1c);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.btn-secondary {
+    margin-left: 0.8rem;
+    color: var(--ouro);
+    box-shadow: inset 0 0 0 2px var(--ouro);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 215, 0, 0.14);
+}
+
+/* Os cinco de bronze, com o Seiya no centro e à frente */
+.hero-cavaleiros {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 3vw;
+    height: clamp(280px, 100vh - 455px, 500px);
+    margin-top: 2rem;
+}
+
+.cavaleiro {
+    position: relative;
+    flex: none;
+    height: 90%;
+}
+
+.cavaleiro:nth-child(3) {
+    height: 100%;
+}
+
+.cavaleiro img {
+    display: block;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(var(--cosmo), 0.75));
+}
+
+/* Rolando a página: o cavaleiro vira silhueta de Cosmo, depois um flash que sobe.
+   --silhueta, --luz e --voo vão de 0 a 1 e são calculados no script.js. */
+.cavaleiro img {
+    opacity: calc(1 - var(--silhueta, 0) * 1.6 + 0.6);
+}
+
+.silhueta,
+.silhueta i,
+.flash {
+    position: absolute;
+    inset: 0;
+}
+
+.silhueta {
+    opacity: calc(var(--silhueta, 0) * (1 - var(--luz, 0) * var(--luz, 0) * var(--luz, 0)));
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px rgb(var(--cosmo))) drop-shadow(0 0 34px rgb(var(--cosmo)));
+    transform: scale(calc(1 - var(--luz, 0) * 0.9), calc(1 + var(--luz, 0) * 0.15));
+    will-change: transform, opacity;
+}
+
+.silhueta i {
+    background: linear-gradient(rgba(255, 255, 255, 0.95), rgb(var(--cosmo)) 70%);
+    mask: var(--forma) center / 100% 100% no-repeat;
+}
+
+.flash {
+    inset: -12% auto -4% 50%;
+    width: 90px;
+    margin-left: -45px;
+    background:
+        radial-gradient(3.5% 50% at center, #fff 40%, transparent),
+        radial-gradient(14% 50% at center, rgb(var(--cosmo)), transparent),
+        radial-gradient(50% 46% at center, rgba(var(--cosmo), 0.45), transparent);
+    opacity: calc(var(--luz, 0) * 1.6 * (1 - var(--voo, 0) * var(--voo, 0)));
+    transform: translateY(calc(var(--voo, 0) * -110vh)) scaleY(calc(0.7 + var(--voo, 0) * 0.9));
+    will-change: transform, opacity;
+}
+
+/* O Cosmo de cada um */
+.cosmo-pegaso { --cosmo: 70, 140, 255; }
+.cosmo-dragao { --cosmo: 40, 220, 150; }
+.cosmo-cisne { --cosmo: 170, 230, 255; }
+.cosmo-andromeda { --cosmo: 255, 90, 170; }
+.cosmo-fenix { --cosmo: 255, 110, 30; }
+
+/* ---------- Seções ---------- */
+.info-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 1.5rem 3rem;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin-bottom: 2.25rem;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--ouro);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 0.9rem auto 0;
+    background: linear-gradient(90deg, var(--ouro), var(--rubro));
+}
+
+.section-subtitle {
+    margin: -0.75rem 0 2.25rem;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+/* ---------- Mitologia ---------- */
+.myth-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.myth-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem;
+    font-size: 0.92rem;
+}
+
+.cores {
+    position: absolute;
+}
+
+.ilustracao {
+    display: block;
+    width: 100%;
+    aspect-ratio: 26 / 16;
+    margin-bottom: 1rem;
+    object-fit: cover;
+}
+
+.ilustracao text {
+    font: 700 20px 'Orbitron', monospace;
+    fill: #2a1d00;
+}
+
+.myth-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: white;
+}
+
+.myth-card dl {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.myth-card dt {
+    font-size: 0.82rem;
+    color: #a9a9c9;
+}
+
+.myth-card dd {
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ouro);
+}
+
+/* ---------- Cavaleiros ---------- */
+.constelacao {
+    display: block;
+    width: 100%;
+}
+
+.constelacao line {
+    stroke: rgba(255, 215, 0, 0.5);
+    stroke-width: 1;
+}
+
+.constelacao circle {
+    fill: white;
+    filter: drop-shadow(0 0 3px var(--ouro));
+}
+
+.bronze-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.1rem;
+}
+
+.bronze-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.bronze-card > img,
+.casa img {
+    background: radial-gradient(closest-side, rgba(var(--cosmo), 0.3), transparent);
+    transition: filter 0.25s;
+}
+
+.bronze-card:hover,
+.casa:hover {
+    background: linear-gradient(160deg, rgba(var(--cosmo), 0.4), rgba(12, 12, 36, 0.95) 80%);
+}
+
+.bronze-card:hover > img,
+.casa:hover img {
+    filter: drop-shadow(0 0 14px rgb(var(--cosmo)));
+}
+
+.bronze-card > img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+.bronze-card > img + .constelacao {
+    display: none;
+}
+
+.nome {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--ouro-suave);
+}
+
+.nome strong {
+    display: block;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    color: var(--ouro);
+}
+
+.ficha b {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #a9a9c9;
+}
+
+.casas-titulo {
+    scroll-margin-top: 2rem;
+    margin: 3.5rem 0 1.5rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--ouro);
+}
+
+.casas-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: var(--ouro-suave);
+    border: 1px solid var(--ouro-suave);
+}
+
+.casas-grid li {
+    display: grid;
+    background: #10102e;
+}
+
+.casa {
+    --cosmo: 255, 205, 60;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 0.9rem;
+    text-align: left;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.casa-numero {
+    font-family: 'Orbitron', monospace;
+    color: #a9a9c9;
+}
+
+.casa img {
+    width: 100%;
+    height: 230px;
+    margin: 0.4rem 0;
+    object-fit: contain;
+}
+
+.casa strong {
+    margin-top: 0.4rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: white;
+}
+
+.casa em {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-style: normal;
+    line-height: 1.35;
+    color: var(--ouro);
+}
+
+/* ---------- Autor ---------- */
+.author-content {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    padding: 2.25rem;
+}
+
+.author-content.sem-foto {
+    grid-template-columns: 1fr;
+}
+
+.author-photo {
+    width: 100%;
+    border: 3px solid var(--ouro);
+}
+
+.sem-foto .author-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.5rem;
+}
+
+.author-text p {
+    margin-bottom: 1rem;
+}
+
+.author-text strong {
+    color: white;
+}
+
+.author-text blockquote {
+    grid-column: 1 / -1;
+    padding: 0.8rem 1.2rem;
+    color: var(--perola);
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 3px solid var(--ouro);
+}
+
+.linha-do-tempo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 0.75rem;
+}
+
+.linha-do-tempo li {
+    position: relative;
+    padding-top: 1.4rem;
+    border-top: 2px solid #a08648;
+    padding-right: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.linha-do-tempo li::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    width: 14px;
+    height: 14px;
+    background: var(--rubro);
+    border: 2px solid var(--ouro);
+    border-radius: 50%;
+}
+
+.linha-do-tempo strong {
+    display: block;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    color: var(--ouro);
+}
+
+/* ---------- Especialista ---------- */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 640px;
+    padding: 2rem;
+}
+
+.chat-box {
+    flex: 1;
+    min-height: 0;
+    padding-right: 0.75rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #6d6099 transparent;
+}
+
+.chat-vazio {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 0.7rem;
+    min-height: 100%;
+}
+
+.chat-vazio button {
+    padding: 0.6rem 1.1rem;
+    text-align: left;
+    color: var(--ouro);
+    background: rgba(255, 215, 0, 0.07);
+    border: 1px solid var(--ouro-suave);
+    border-radius: 25px;
+}
+
+.chat-vazio button:hover {
+    color: white;
+    background: var(--rubro);
+}
+
+.msg {
+    margin-bottom: 1.1rem;
+    padding: 0.8rem 1.1rem;
+}
+
+.msg.user {
+    width: fit-content;
+    max-width: 80%;
+    margin-left: auto;
+    overflow-wrap: anywhere;
+    color: #1a1a3a;
+    background: var(--perola);
+    border-radius: 16px 16px 4px 16px;
+}
+
+.msg.ia {
+    display: flow-root;
+    margin-right: 6%;
+    color: var(--perola);
+    background: rgba(255, 215, 0, 0.09);
+    border-left: 3px solid var(--ouro);
+    border-radius: 4px 16px 16px 4px;
+}
+
+.msg.ia .texto {
+    white-space: pre-wrap;
+}
+
+.msg.ia > img {
+    float: right;
+    width: 110px;
+    max-height: 190px;
+    margin: 0 0 0.5rem 1rem;
+    object-fit: contain;
+}
+
+.msg.erro {
+    background: rgba(196, 30, 58, 0.2);
+    border-left-color: var(--rubro);
+}
+
+.fontes {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--texto);
+}
+
+.fontes summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--ouro);
+}
+
+.fontes h4 {
+    margin-top: 0.8rem;
+    color: white;
+}
+
+.medida {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #b0b0cc;
+}
+
+.typing {
+    display: flex;
+    gap: 6px;
+    padding: 1rem;
+}
+
+.typing span {
+    width: 9px;
+    height: 9px;
+    background: var(--ouro);
+    border-radius: 50%;
+    animation: queimar 1.2s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+.typing img { height: 80px; }
+
+@keyframes queimar {
+    50% { opacity: 0.2; }
+}
+
+.input-area {
+    padding-top: 1rem;
+    border-top: 1px solid var(--ouro-suave);
+}
+
+.input-area textarea {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: white;
+    resize: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #6d6099;
+    border-radius: 10px;
+}
+
+.input-area textarea::placeholder {
+    color: #a9a9c9;
+}
+
+.button-group {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.btn-clear {
+    padding: 0 1rem;
+    color: #c9c9dd;
+}
+
+.btn-clear:hover {
+    color: var(--ouro);
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 3rem;
+    padding: 3.25rem 1.5rem 1.5rem;
+    font-size: 0.9rem;
+    background: #050510;
+    border-top: 1px solid var(--ouro-suave);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1240px;
+    margin: 0 auto 2rem;
+}
+
+footer h3,
+footer h4 {
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    color: var(--ouro);
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.cosmo-quote {
+    font-style: italic;
+    color: var(--ouro);
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1050px) {
+    .myth-grid { grid-template-columns: 1fr 1fr; }
+    .bronze-grid { grid-template-columns: repeat(3, 1fr); }
+    .casas-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .navbar { --logo: calc(110px - 62px * var(--andou, 0)); width: calc(100% - 32px); }
+    .hamburger { display: flex; position: absolute; top: 11px; right: 1.2rem; }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.5rem;
+        background: #12122f;
+        border: 1px solid var(--ouro-suave);
+        border-radius: 24px;
+    }
+
+    .nav-menu.active { display: flex; align-items: flex-start; }
+    .nav-menu li:nth-child(4) { margin-left: 0; }
+    .hero-cavaleiros { gap: 0; }
+    .hero-cavaleiros { height: 28vh; }
+    .hero-buttons { display: grid; gap: 0.8rem; justify-content: center; }
+    .btn-secondary { margin: 0; }
+    .info-section { padding: 3.5rem 1rem 1.5rem; }
+    .author-content, .sem-foto .author-text, .footer-content { grid-template-columns: 1fr; }
+    .author-photo { max-width: 240px; }
+    .author-content { padding: 1.5rem; }
+    .linha-do-tempo { grid-template-columns: 1fr; gap: 1rem; }
+    .casas-grid { grid-template-columns: 1fr 1fr; }
+    .chat-container { padding: 1.1rem; }
+}
+
+@media (max-width: 560px) {
+    .myth-grid { grid-template-columns: 1fr; }
+    .bronze-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .bronze-card { padding: 1rem; }
+    .bronze-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; }
+    html { scroll-behavior: auto; }
+    .hero-section { height: auto; margin-bottom: 0; }
+}
