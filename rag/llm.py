@@ -40,7 +40,7 @@ class Gerador:
             add_generation_prompt=True, return_tensors="pt", return_dict=True,
         ).to(self.dispositivo)
         saida = TextIteratorStreamer(self.tokenizador, skip_prompt=True, skip_special_tokens=True)
-        # do_sample=False: a mesma pergunta gera sempre a mesma resposta.
+        # do_sample=False: a mesma pergunta gera sempre a mesma resposta
         opcoes = dict(
             **entrada, streamer=saida, max_new_tokens=220,
             do_sample=False, temperature=None, top_p=None, top_k=None,

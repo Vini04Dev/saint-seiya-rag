@@ -117,7 +117,7 @@ ol {
 }
 
 /* ---------- Navbar ---------- */
-/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js. */
+/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js */
 .navbar {
     --logo: calc(172px - 124px * var(--andou, 0));
     position: fixed;

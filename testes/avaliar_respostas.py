@@ -1,4 +1,4 @@
-"""Mostra as respostas do modelo e mede acerto e tempo. Uso: avaliar_respostas.py [inicio] [fim]"""
+"""Mostra as respostas do modelo e mede acerto e tempo. Uso: avaliar_respostas.py [inicio fim]"""
 import json
 import sys
 import time
@@ -11,7 +11,7 @@ from rag.busca import Busca
 from rag.llm import NAO_ENCONTREI, Gerador
 
 CASOS = json.loads((Path(__file__).parent / "perguntas.json").read_text(encoding="utf-8"))
-# Perguntas sem resposta na base: o certo é admitir que não encontrou.
+# Perguntas sem resposta na base: o certo é admitir que não encontrou
 CASOS += [
     {"pergunta": p, "resposta": NAO_ENCONTREI}
     for p in ("quem é Naruto?", "qual é a capital da França?", "qual é a comida favorita de Shiryu?")
@@ -26,7 +26,7 @@ if __name__ == "__main__":
         comeco = time.perf_counter()
         resposta = "".join(gerador.responder(caso["pergunta"], busca.buscar(caso["pergunta"]))).strip()
         tempos.append(time.perf_counter() - comeco)
-        # "Não encontrei" só vale quando a base realmente não tem a resposta.
+        # "Não encontrei" só vale quando a base realmente não tem a resposta
         desistiu = NAO_ENCONTREI in resposta and caso["resposta"] != NAO_ENCONTREI
         certa = caso["resposta"].lower() in resposta.lower() and not desistiu
         certas += certa

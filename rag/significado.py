@@ -22,7 +22,7 @@ class BuscaPorSignificado:
         arquivo = PASTA_INDICE / f"{chave}.npy"
         if arquivo.exists():
             return np.load(arquivo)
-        # O e5 foi treinado com estes prefixos para separar textos de perguntas.
+        # O e5 foi treinado com estes prefixos para separar textos de perguntas
         vetores = self.modelo.encode([f"passage: {t}" for t in textos], normalize_embeddings=True)
         PASTA_INDICE.mkdir(exist_ok=True)
         np.save(arquivo, vetores)

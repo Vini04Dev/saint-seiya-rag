@@ -4,7 +4,7 @@ import re
 import unicodedata
 from collections import Counter
 
-# Palavras que aparecem em quase toda pergunta e não ajudam a achar o trecho.
+# Palavras que aparecem em quase toda pergunta e não ajudam a achar o trecho
 VAZIAS = set(
     "a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem "
     "e ou que quem qual quais quando onde como porque se ao aos sobre entre "
