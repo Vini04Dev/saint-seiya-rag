@@ -337,7 +337,7 @@ ol {
 
 .silhueta i {
     background: linear-gradient(rgba(255, 255, 255, 0.95), rgb(var(--cosmo)) 70%);
-    mask: var(--forma) center / 100% 100% no-repeat;
+    mask: center / 100% 100% no-repeat;
 }
 
 .flash {

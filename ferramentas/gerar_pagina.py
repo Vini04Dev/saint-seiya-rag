@@ -27,6 +27,12 @@ def gravar(cliente, pergunta):
     return dados
 
 
+def adaptar(pagina):
+    """O Pages publica em uma subpasta, então os endereços dos arquivos precisam ser relativos."""
+    pagina = re.sub(r"""(["'])/static/""", r"\1static/", pagina)
+    return pagina.replace("<body", '<body data-respostas="respostas.json"', 1)
+
+
 def main(pasta):
     pasta = Path(pasta)
     cliente = app.test_client()
@@ -38,8 +44,7 @@ def main(pasta):
 
     pasta.mkdir(parents=True, exist_ok=True)
     shutil.copytree(app.static_folder, pasta / "static", dirs_exist_ok=True)
-    pagina = pagina.replace('"/static/', '"static/').replace("<body", '<body data-respostas="respostas.json"', 1)
-    (pasta / "index.html").write_text(pagina, encoding="utf-8")
+    (pasta / "index.html").write_text(adaptar(pagina), encoding="utf-8")
     (pasta / ".nojekyll").touch()
     respostas = [gravar(cliente, p) for p in reversed(unicas.values())]
     (pasta / "respostas.json").write_text(json.dumps(respostas, ensure_ascii=False), encoding="utf-8")

@@ -20,9 +20,9 @@
         </div>
         <div class="hero-cavaleiros" aria-hidden="true">
             {% for i in [2, 1, 0, 3, 4] if bronzes[i].imagem %}
-            <div class="cavaleiro cosmo-{{ bronzes[i].desenho }}" style="--forma: url('{{ bronzes[i].imagem }}')">
+            <div class="cavaleiro cosmo-{{ bronzes[i].desenho }}">
                 <img src="{{ bronzes[i].imagem }}" alt="">
-                <div class="silhueta"><i></i></div>
+                <div class="silhueta"><i style="mask-image: url('{{ bronzes[i].imagem }}')"></i></div>
                 <div class="flash"></div>
             </div>
             {% endfor %}
