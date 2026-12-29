@@ -6,6 +6,8 @@ A question-answering assistant about *Saint Seiya (Knights of the Zodiac)*, the 
 
 The interface, the knowledge base and the answers are in Brazilian Portuguese.
 
+**[Open the page](https://vini04dev.github.io/saint-seiya-rag/)** to browse it with answers recorded from the real RAG. To ask anything you want, run the project on your computer.
+
 ## How it works
 
 ```mermaid
