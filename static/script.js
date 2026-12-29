@@ -1,33 +1,30 @@
-// Scroll Spy e Navegação Suave
 document.addEventListener('DOMContentLoaded', function() {
-    // Elementos da navbar
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('section');
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
-    
-    // Mobile menu toggle
+
     if (hamburger) {
         hamburger.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             hamburger.classList.toggle('active');
         });
     }
-    
-    // Scroll Spy
+
+    // Marca no menu a seção que está na tela
     function updateActiveNav() {
         let current = '';
         const scrollPosition = window.scrollY + 100;
-        
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            
+
             if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
-        
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
@@ -35,21 +32,19 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    
-    // Smooth scroll para os links
+
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const target = document.querySelector(targetId);
-            
+
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
                 });
-                
-                // Fechar menu mobile se estiver aberto
+
                 if (navMenu.classList.contains('active')) {
                     navMenu.classList.remove('active');
                     hamburger.classList.remove('active');
@@ -57,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-    
+
     // O logo começa grande e entra na barra aos poucos, conforme a rolagem
     const navbar = document.getElementById('navbar');
     function ajustarBarra() {
@@ -71,10 +66,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { passive: true });
     ajustarBarra();
     updateActiveNav();
-    
-    // ==============================
-    // LÓGICA DO CHAT
-    // ==============================
+
+    // ---------- Especialista ----------
 
     const input = document.getElementById("pergunta");
     const chatBox = document.getElementById("chatBox");
@@ -139,7 +132,7 @@ document.addEventListener('DOMContentLoaded', function() {
         chatBox.replaceChildren(chatVazio);
     }
 
-    // A resposta chega em linhas JSON: as fontes, os pedaços do texto e o tempo.
+    // A resposta chega em linhas JSON: as fontes, os pedaços do texto e o tempo
     async function* lerLinhas(corpo) {
         const leitor = corpo.pipeThrough(new TextDecoderStream()).getReader();
         let resto = "";

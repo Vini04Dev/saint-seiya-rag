@@ -1,6 +1,5 @@
 /* ---------- Base ---------- */
 :root {
-    --noite: #0a0a2a;
     --ouro: #ffd700;
     --ouro-suave: rgba(255, 215, 0, 0.3);
     --rubro: #c41e3a;
@@ -118,7 +117,7 @@ ol {
 }
 
 /* ---------- Navbar ---------- */
-/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js. */
+/* Cápsula suspensa. --andou vai de 0 (abertura) a 1 e é calculado no script.js */
 .navbar {
     --logo: calc(172px - 124px * var(--andou, 0));
     position: fixed;
@@ -337,7 +336,7 @@ ol {
 
 .silhueta i {
     background: linear-gradient(rgba(255, 255, 255, 0.95), rgb(var(--cosmo)) 70%);
-    mask: var(--forma) center / 100% 100% no-repeat;
+    mask: center / 100% 100% no-repeat;
 }
 
 .flash {
@@ -885,8 +884,7 @@ footer h4 {
 
     .nav-menu.active { display: flex; align-items: flex-start; }
     .nav-menu li:nth-child(4) { margin-left: 0; }
-    .hero-cavaleiros { gap: 0; }
-    .hero-cavaleiros { height: 28vh; }
+    .hero-cavaleiros { gap: 0; height: 28vh; }
     .hero-buttons { display: grid; gap: 0.8rem; justify-content: center; }
     .btn-secondary { margin: 0; }
     .info-section { padding: 3.5rem 1rem 1.5rem; }
