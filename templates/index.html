@@ -2,7 +2,7 @@
 {% import "desenhos.html" as desenhos with context %}
 
 {% macro arte(imagem, desenho) %}
-{% if imagem in imagens %}<img src="{{ imagens[imagem] }}" alt="" class="ilustracao">{% else %}{{ desenho() }}{% endif %}
+{% if imagem in imagens %}<img src="{{ imagens[imagem] }}" alt="" class="ilustracao" loading="lazy">{% else %}{{ desenho() }}{% endif %}
 {% endmacro %}
 
 {% block content %}
